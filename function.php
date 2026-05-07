@@ -1,21 +1,26 @@
 <?php
 /*
- *@package aide-duplicatepost
+ * @package aide_duplicatepost
  */
 /*
 Plugin Name: Aide :: Duplicate Post
 Plugin URI: https://aide247.com/
-Description: This plugin is develop for duplicate post of your site. This will add a menu in admin panel called "Duplicate Post".
-Author: Aide247
+Description: Duplicate WordPress posts and pages from the admin list screen.
 Version: 1.0.0
-Last Updated : "April 24, 2026",
+Requires at least: 5.8
+Requires PHP: 7.4
+Author: Aide247
 Author URI: https://aide247.com/
 Text Domain: aide-duplicatepost
 Domain Path: /languages
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 
-defined("ABSPATH") or die("Hey, you can not access this file, you silly human!");
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'Aide_DuplicatePost' ) ) {
 	class Aide_DuplicatePost {
@@ -190,6 +195,7 @@ if ( ! class_exists( 'Aide_DuplicatePost' ) ) {
 add_action(
 	'plugins_loaded',
 	static function (): void {
+		load_plugin_textdomain( 'aide-duplicatepost', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 		( new Aide_DuplicatePost() )->register();
 	}
 );
